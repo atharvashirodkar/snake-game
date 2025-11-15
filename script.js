@@ -1,3 +1,4 @@
+// Selecting DOM elements
 const board = document.querySelector('.board');
 const startButton = document.querySelector('.btn-start');
 const modal = document.querySelector('.modal');
@@ -5,33 +6,43 @@ const startGameModal = document.querySelector('.start-game');
 const gameOverModal = document.querySelector('.game-over');
 const restartButton = document.querySelector('.btn-restart');
 
+// Game variables
 const highScoreElement = document.querySelector('#high-score');
 const scoreElement = document.querySelector('#score');
 const timeElement = document.querySelector('#time');
 
+// Block dimensions
 const blockHeight = 50;
 const blockWidth = 50;
 
+// Game state variables
 let highScore = localStorage.getItem("highScore") || 0;
 let score = 0;
 let time = `00:00`;
 
 highScoreElement.innerText = highScore;
 
+// Calculating number of rows and columns
 const cols = Math.floor(board.clientWidth / blockWidth);
 const rows = Math.floor(board.clientHeight / blockHeight);
 
+// Game loop variables
 let intervalId = null;
 let timerIntervalId = null;
 
+// Initial food position
 let food = { x: Math.floor(Math.random() * rows), y: Math.floor(Math.random() * cols) };
 
+// Creating the grid and initializing the snake
 const blocks = [];
 let snake = [{
     x: 1, y: 3
 }];
+
+// Initial direction
 let direction = 'left';
 
+// Creating the grid blocks
 for (let row = 0; row < rows; row++) {
     for (let col = 0; col < cols; col++) {
         const block = document.createElement('div');
@@ -41,11 +52,13 @@ for (let row = 0; row < rows; row++) {
     }
 }
 
+// Render function to update game state
 function render() {
+    // Set head variable
     let head = null;
-
+    // Place food on the board
     blocks[`${food.x}-${food.y}`].classList.add('food');
-
+    // Calculate new head position
     if (direction === 'left') {
         head = { x: snake[0].x, y: snake[0].y - 1 };
     } else if (direction === 'right') {
@@ -82,7 +95,7 @@ function render() {
             localStorage.setItem('highScore', highScore.toString());
         }
     }
-
+    // Move snake logic
     snake.forEach(segment => {
         blocks[`${segment.x}-${segment.y}`].classList.remove('fill');
     });
@@ -94,9 +107,10 @@ function render() {
     });
 }
 
+// Start button event listener
 startButton.addEventListener('click', () => {
     modal.style.display = 'none';
-    intervalId = setInterval(() => {render();}, 300);
+    intervalId = setInterval(() => { render(); }, 300);
     timerIntervalId = setInterval(() => {
         let [mins, secs] = time.split(':').map(Number);
 
@@ -108,26 +122,31 @@ startButton.addEventListener('click', () => {
         }
 
         time = `${mins}:${secs}`
-        timeElement.innerText = time 
+        timeElement.innerText = time
     }, 1000);
 });
 
+// Restart button event listener
 restartButton.addEventListener('click', restartGame);
 
-
+// Restart game function
 function restartGame() {
+    // Clear existing food and snake from the board
     blocks[`${food.x}-${food.y}`].classList.remove('food');
     snake.forEach(segment => {
         blocks[`${segment.x}-${segment.y}`].classList.remove('fill');
     });
 
+    // Reset game variables
     score = 0;
     time = `00:00`;
 
+    // Update DOM elements
     scoreElement.innerText = score;
     timeElement.innerText = time;
     highScoreElement.innerText = highScore;
 
+    // Hide modal and start new game
     modal.style.display = 'none';
     direction = 'down';
     snake = [{ x: 1, y: 3 }];
@@ -135,6 +154,7 @@ function restartGame() {
     intervalId = setInterval(() => { render() }, 500);
 }
 
+// Keydown event listener for direction change
 addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft') {
         direction = 'left';
