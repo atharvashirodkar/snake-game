@@ -107,23 +107,27 @@ function render() {
     });
 }
 
+// Function to update time
+function updateTimer() {
+    let [mins, secs] = time.split(':').map(Number);
+
+    secs++;
+    if (secs === 60) {
+        mins++;
+        secs = 0;
+    }
+
+    time = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    timeElement.innerText = time;
+}
+
+
 // Start button event listener
 startButton.addEventListener('click', () => {
     modal.style.display = 'none';
     intervalId = setInterval(() => { render(); }, 300);
-    timerIntervalId = setInterval(() => {
-        let [mins, secs] = time.split(':').map(Number);
+    timerIntervalId = setInterval(updateTimer, 1000);
 
-        if (secs == 59) {
-            mins += 1;
-            secs = 0;
-        } else {
-            secs += 1;
-        }
-
-        time = `${mins}:${secs}`
-        timeElement.innerText = time
-    }, 1000);
 });
 
 // Restart button event listener
