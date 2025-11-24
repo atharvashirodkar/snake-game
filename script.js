@@ -30,6 +30,9 @@ const rows = Math.floor(board.clientHeight / blockHeight);
 let intervalId = null;
 let timerIntervalId = null;
 
+// Game Speed
+const GAME_SPEED = 250;
+
 // Initial food position
 let food = { x: Math.floor(Math.random() * rows), y: Math.floor(Math.random() * cols) };
 
@@ -125,7 +128,7 @@ function updateTimer() {
 // Start button event listener
 startButton.addEventListener('click', () => {
     modal.style.display = 'none';
-    intervalId = setInterval(() => { render(); }, 300);
+    intervalId = setInterval(() => { render(); }, GAME_SPEED);
     timerIntervalId = setInterval(updateTimer, 1000);
 
 });
@@ -155,7 +158,7 @@ function restartGame() {
     direction = 'down';
     snake = [{ x: 1, y: 3 }];
     food = { x: Math.floor(Math.random() * rows), y: Math.floor(Math.random() * cols) };
-    intervalId = setInterval(() => { render() }, 500);
+    intervalId = setInterval(() => { render() }, GAME_SPEED);
 }
 
 // Keydown event listener for direction change
